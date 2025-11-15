@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crash Detection Workflow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a3a 0%, #0d1b2a 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .workflow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .workflow-step {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .workflow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            background: rgba(231, 76, 60, 0.9);
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .step-content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .step-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            color: #e74c3c;
+        }
+
+        .step-title h2 {
+            font-size: 1.6rem;
+            color: #ffffff;
+        }
+
+        .step-description {
+            color: #c0c0c0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .step-visual {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .visual-icon {
+            font-size: 2.5rem;
+            color: #3498db;
+        }
+
+        .visual-text {
+            flex: 1;
+        }
+
+        .visual-text h3 {
+            color: #3498db;
+            margin-bottom: 8px;
+        }
+
+        .visual-text p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .progress-line {
+            width: 4px;
+            height: 50px;
+            background: linear-gradient(to bottom, #e74c3c, #3498db);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .back-button:hover {
+            background: rgba(192, 57, 43, 0.9);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .workflow-step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                width: 100%;
+                height: 60px;
+            }
+            
+            .step-visual {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Crash Detection Workflow</h1>
+            <p class="subtitle">Our AI-powered system detects potential crashes in real-time and automatically initiates emergency response procedures</p>
+        </header>
+
+        <div class="workflow-container">
+            <!-- Step 1 -->
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <i class="fas fa-mobile-alt step-icon"></i>
+                        <h2>Data Collection from Mobile Apps & Sensors</h2>
+                    </div>
+                    <p class="step-description">Our system continuously monitors data from smartphone sensors including accelerometer, gyroscope, and GPS to detect unusual motion patterns that may indicate a crash.</p>
+                    <div class="step-visual">
+                        <i class="fas fa-satellite-dish visual-icon"></i>
+                        <div class="visual-text">
+                            <h3>Real-time Sensor Monitoring</h3>
+                            <p>Accelerometer data analyzed for sudden deceleration patterns. Gyroscope detects unusual rotation. GPS tracks location and speed changes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <!-- Step 2 -->
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <i class="fas fa-video step-icon"></i>
+                        <h2>Crash Analysis Using Dashcam Videos</h2>
+                    </div>
+                    <p class="step-description">When a potential crash is detected, the system analyzes dashcam footage using computer vision algorithms to confirm the incident and assess severity.</p>
+                    <div class="step-visual">
+                        <i class="fas fa-robot visual-icon"></i>
+                        <div class="visual-text">
+                            <h3>AI-Powered Video Analysis</h3>
+                            <p>Computer vision models detect vehicle damage, airbag deployment, and impact intensity to validate crash events with 95% accuracy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <!-- Step 3 -->
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <i class="fas fa-map-marker-alt step-icon"></i>
+                        <h2>Location & Traffic Context Analysis</h2>
+                    </div>
+                    <p class="step-description">The system cross-references the incident location with traffic data, road conditions, and nearby emergency services to optimize response strategy.</p>
+                    <div class="step-visual">
+                        <i class="fas fa-traffic-light visual-icon"></i>
+                        <div class="visual-text">
+                            <h3>Smart Location Assessment</h3>
+                            <p>Real-time traffic flow analysis helps determine the fastest emergency response routes and identifies nearby hospitals or emergency services.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <!-- Step 4 -->
+            <div class="workflow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <i class="fas fa-bell step-icon"></i>
+                        <h2>Notification & Verification</h2>
+                    </div>
+                    <p class="step-description">If a crash is suspected, the system immediately sends alerts to the user and attempts to establish communication to verify the situation.</p>
+                    <div class="step-visual">
+                        <i class="fas fa-comment-medical visual-icon"></i>
+                        <div class="visual-text">
+                            <h3>Multi-Channel Communication</h3>
+                            <p>Push notifications, automated calls, and SMS messages are sent to the user. If no response is received within 30 seconds, emergency protocols are activated.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <!-- Step 5 -->
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <i class="fas fa-ambulance step-icon"></i>
+                        <h2>Emergency Response Activation</h2>
+                    </div>
+                    <p class="step-description">When a crash is confirmed, the system automatically contacts emergency services with precise location and incident details.</p>
+                    <div class="step-visual">
+                        <i class="fas fa-first-aid visual-icon"></i>
+                        <div class="visual-text">
+                            <h3>Automated Emergency Dispatch</h3>
+                            <p>Emergency services receive automated alerts with GPS coordinates, crash severity assessment, and any available medical information from connected health apps.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Back to Main Page
+            </a>
+        </div>
+
+        <footer>
+            <p>&copy; CrashSense AI 2025 | Saving Lives Through Technology</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add subtle animation to workflow steps when they come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = document.querySelectorAll('.workflow-step');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            steps.forEach(step => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(20px)';
+                step.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(step);
+            });
+        });
+    </script>
+</body>
+</html>

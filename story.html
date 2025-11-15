@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - AI Crash Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e74c3c;
+            --primary-dark: #c0392b;
+            --secondary: #3498db;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a3a 0%, #0d1b2a 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            padding: 40px 0 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-tab {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-tab:hover {
+            background: rgba(231, 76, 60, 0.7);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            margin-bottom: 50px;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: white;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            border: 4px solid var(--primary);
+        }
+
+        .member-name {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .member-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .member-bio {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Problem Section */
+        .problem-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .problem-stats {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        .problem-text {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .problem-text h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .problem-text p {
+            margin-bottom: 15px;
+        }
+
+        /* Motivation Section */
+        .motivation-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .motivation-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .motivation-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .motivation-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .motivation-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        /* Files Section */
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .file-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .file-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-5px);
+        }
+
+        .file-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .file-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .file-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .problem-content {
+                flex-direction: column;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-tab {
+                width: 80%;
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        .aditya{
+            position: relative;
+            left: 180px;
+        }
+        .sharvil{
+            position: relative;
+            left: 220px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Our Story</h1>
+            <p class="subtitle">Discover the journey behind our AI-powered crash detection system and the team that made it possible</p>
+            
+            <div class="nav-tabs">
+                <div class="nav-tab active" data-target="team">Our Team</div>
+                <div class="nav-tab" data-target="problem">The Problem</div>
+                <div class="nav-tab" data-target="motivation">Why We Chose This</div>
+                <div class="nav-tab" data-target="files">Project Files</div>
+            </div>
+        </header>
+
+        <!-- Team Section -->
+        <section id="team" class="content-section active">
+            <h2 class="section-title">Meet Our Team</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px; color: var(--gray);">
+                We are a dedicated group of students passionate about using technology to solve real-world problems and save lives.
+            </p>
+            
+            <div class="team-grid">    
+                <div class="team-member aditya">
+                    <div class="member-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="member-name">Aditya A</h3>
+                    <p class="member-role"></p>
+                    <p class="member-bio">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum voluptatem voluptatibus aperiam?</p>
+                </div>
+                
+                <div class="team-member sharvil">
+                    <div class="member-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="member-name">Sharvil</h3>
+                    <p class="member-role"></p>
+                    <p class="member-bio">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad, ipsa laudantium! Voluptatibus?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section id="problem" class="content-section">
+            <h2 class="section-title">The Problem We're Solving</h2>
+            
+            <div class="problem-content">
+                <div class="problem-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">1.35M</div>
+                        <div class="stat-text">People die annually in road accidents worldwide</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">20-50M</div>
+                        <div class="stat-text">More people suffer non-fatal injuries each year</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">60%</div>
+                        <div class="stat-text">Of crash fatalities occur in rural areas with delayed emergency response</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">3-5min</div>
+                        <div class="stat-text">Reduction in emergency response time can increase survival rate by 20%</div>
+                    </div>
+                </div>
+                
+                <div class="problem-text">
+                    <h3>The Critical Gap in Emergency Response</h3>
+                    <p>Every day, thousands of vehicle accidents occur where emergency services are not notified promptly, or the crash goes entirely unreported in remote areas. This delay significantly reduces the chances of survival for those involved.</p>
+                    
+                    <p>Traditional crash detection systems in vehicles are expensive and not universally available, especially in older models or developing regions. Many modern solutions rely on manual intervention to report accidents, which isn't possible if occupants are unconscious or disoriented.</p>
+                    
+                    <p>Our solution addresses this critical gap by creating an affordable, AI-powered system that can automatically detect crashes using smartphone sensors and dashcam footage, then immediately notify emergency services with precise location data.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Motivation Section -->
+        <section id="motivation" class="content-section">
+            <h2 class="section-title">Why We Chose This Project</h2>
+            
+            <div class="motivation-content">
+                <div class="motivation-card">
+                    <i class="fas fa-heartbeat motivation-icon"></i>
+                    <h3>Saving Lives</h3>
+                    <p>We believe technology should serve humanity. By reducing emergency response times, our system has the potential to save thousands of lives annually.</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <i class="fas fa-brain motivation-icon"></i>
+                    <h3>Technical Challenge</h3>
+                    <p>Developing accurate crash detection algorithms presented an exciting technical challenge that combined machine learning, sensor fusion, and real-time systems.</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <i class="fas fa-globe-americas motivation-icon"></i>
+                    <h3>Accessibility</h3>
+                    <p>We wanted to create a solution that doesn't require expensive hardware and can work with devices people already own - their smartphones.</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <i class="fas fa-chart-line motivation-icon"></i>
+                    <h3>Real Impact</h3>
+                    <p>Unlike many academic projects, this system has immediate real-world applications and can be deployed to start making a difference right away.</p>
+                </div>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.08); border-radius: 15px; padding: 30px; margin-top: 40px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <h3 style="color: var(--primary); margin-bottom: 20px; text-align: center;">Our Development Journey</h3>
+                <p>We started this project after observing increasing number of accidents. We also observed that this problem is getting serious day by day.</p>
+                <p>Over the past few months, we've combined our skills in machine learning, mobile development, and cloud infrastructure to build a system that we're proud to share. Each team member brought unique perspectives and expertise, allowing us to tackle the complex challenges of accurate crash detection and reliable emergency notification.</p>
+            </div>
+        </section>
+
+        <!-- Files Section -->
+        <section id="files" class="content-section">
+            <h2 class="section-title">Project Files & Resources</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: var(--gray);">
+                Access our project documentation, presentation, and source code below.
+            </p>
+            
+            <div class="files-grid">
+                <div class="file-card">
+                    <i class="fas fa-file-powerpoint file-icon"></i>
+                    <h3 class="file-name">Project Presentation</h3>
+                    <p class="file-desc">Comprehensive overview of our project, methodology, and results</p>
+                    <a href="#" class="download-btn">Download PPT</a>
+                </div>
+                
+                <div class="file-card">
+                    <i class="fas fa-file-pdf file-icon"></i>
+                    <h3 class="file-name">Technical Paper</h3>
+                    <p class="file-desc">Detailed documentation of our approach and implementation</p>
+                    <a href="#" class="download-btn">Download PDF</a>
+                </div>
+                
+                <div class="file-card">
+                    <i class="fab fa-github file-icon"></i>
+                    <h3 class="file-name">Source Code</h3>
+                    <p class="file-desc">Complete implementation of our AI models and mobile application</p>
+                    <a href="#" class="download-btn">View on GitHub</a>
+                </div>
+                
+                <div class="file-card">
+                    <i class="fas fa-database file-icon"></i>
+                    <h3 class="file-name">Dataset</h3>
+                    <p class="file-desc">Collected sensor data and crash scenarios used for training</p>
+                    <a href="#" class="download-btn">Download Dataset</a>
+                </div>
+                
+                <div class="file-card">
+                    <i class="fas fa-video file-icon"></i>
+                    <h3 class="file-name">Demo Video</h3>
+                    <p class="file-desc">Video demonstration of our system in action</p>
+                    <a href="#" class="download-btn">Watch Video</a>
+                </div>
+                
+                <div class="file-card">
+                    <i class="fas fa-chart-bar file-icon"></i>
+                    <h3 class="file-name">Performance Metrics</h3>
+                    <p class="file-desc">Detailed analysis of our model accuracy and response times</p>
+                    <a href="#" class="download-btn">View Report</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Back to Main Page
+            </a>
+            <p style="margin-top: 30px;">CrashSense AI &copy; 2025 | Saving Lives Through Technology</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.nav-tab');
+            const sections = document.querySelectorAll('.content-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target section
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Add animation to team members
+            const teamMembers = document.querySelectorAll('.team-member');
+            teamMembers.forEach((member, index) => {
+                member.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
